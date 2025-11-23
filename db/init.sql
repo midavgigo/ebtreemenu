@@ -87,3 +87,10 @@ BEGIN
 END;
 $$
 LANGUAGE plpgsql;
+
+CALL AddEntryPoint('/home/a/a');
+CALL AddEntryPoint('/home/b/a');
+CALL AddEntryPoint('/home/b/b');
+CALL AddEntryPoint('/home/c/a');
+CALL AddEntryPoint('/home/c/b');
+CALL AddEntryPoint('/home/c/c');

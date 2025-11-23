@@ -1,4 +1,4 @@
 build:
-	sudo docker build -t tetrisdb .
+	sudo docker build -t treedb .
 run:
-	sudo docker run --name tetrisdb -p 5432:5432 -it --rm tetrisdb
+	sudo docker run --name treedb -p 5432:5432 -it --rm treedb
