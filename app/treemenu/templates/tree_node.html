@@ -1,0 +1,40 @@
+<ul>
+{% for key, node in nodes.items %}
+    <li>
+        {% if node.children %}
+            <div class="tree-item folder" onclick="toggleFolder(this)">
+                {{ node.name }}
+            </div>
+            <div class="children">
+                {% include "tree_node.html" with nodes=node.children %}
+            </div>
+        {% else %}
+            <a href="/{{ node.path }}/" class="tree-item file">
+                {{ node.name }}
+            </a>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+<script>
+function toggleFolder(element) {
+    const children = element.nextElementSibling;
+    if (children.style.display === 'none') {
+        children.style.display = 'block';
+        element.classList.add('open');
+    } else {
+        children.style.display = 'none';
+        element.classList.remove('open');
+    }
+    const path = "{{ node.path }}";
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.folder').forEach(function(folder) {
+        folder.addEventListener('click', function(e) {
+            const folderName = this.textContent.trim();
+        });
+    });
+});
+</script>

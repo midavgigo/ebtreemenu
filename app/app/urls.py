@@ -19,6 +19,5 @@ from django.urls import path, re_path
 from treemenu import views
 
 urlpatterns = [
-    re_path(r'^admin', admin.site.urls),
-    path('',  views.index)
+     re_path(r'^.*$', views.tree_view, name='tree_view'),
 ]

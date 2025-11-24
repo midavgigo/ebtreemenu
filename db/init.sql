@@ -68,6 +68,16 @@ BEGIN
         SELECT * FROM regexp_split_to_table(pPath, '/') 
         WHERE regexp_split_to_table != ''
     ) INTO vParts;
+    IF array_length(vParts, 1) is NULL THEN
+        RETURN QUERY
+        SELECT ep.id, ep.name 
+        FROM Childs as c
+        INNER JOIN EntryPoints as ep
+        ON ep.id = c.childId
+        AND c.ParentID = 0;
+        RETURN;
+    END IF;
+    RAISE NOTICE 'parts: %', vParts;
     FOR i IN 1..array_length(vParts, 1)
     LOOP
         SELECT ep.id 
@@ -88,9 +98,10 @@ END;
 $$
 LANGUAGE plpgsql;
 
-CALL AddEntryPoint('/home/a/a');
-CALL AddEntryPoint('/home/b/a');
-CALL AddEntryPoint('/home/b/b');
-CALL AddEntryPoint('/home/c/a');
-CALL AddEntryPoint('/home/c/b');
-CALL AddEntryPoint('/home/c/c');
+CALL AddEntryPoint('/home/a/b/e');
+CALL AddEntryPoint('/home/a/c');
+CALL AddEntryPoint('/home/a/d');
+CALL AddEntryPoint('/home/a/b/f');
+CALL AddEntryPoint('/bin');
+CALL AddEntryPoint('/dev');
+CALL AddEntryPoint('/etc');

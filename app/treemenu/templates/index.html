@@ -9,15 +9,9 @@
     <h1>
         Древовидное меню
     </h1>
-    <details open="true">
-        <summary>/</summary>
-        <ul>
-            {% for ep in eps %}
-                <details>
-                    <summary>{{ ep }}</summary>
-                </details>
-            {% endfor %}
-        </ul>
-    </details>
+    <div class="tree">
+        <h2>Current path: {{ current_path }}</h2>
+        {% include "tree_node.html" with nodes=tree %}
+    </div>
 </body>
 </html>

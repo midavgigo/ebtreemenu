@@ -80,7 +80,7 @@ DATABASES = {
         'NAME': 'treedb',
         'USER': 'doc',
         'PASSWORD': 'password',
-        'HOST': 'localhost',
+        'HOST': 'db',
         'PORT': '5432',
     }
 }
