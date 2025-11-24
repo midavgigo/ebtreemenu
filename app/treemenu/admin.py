@@ -8,14 +8,12 @@ class EntryPointAdmin(admin.ModelAdmin):
     search_fields = ['name']
     
     def get_childs_count(self, obj):
-        # Находим путь к этому элементу (упрощённо)
         return Child.objects.filter(parent=obj).count()
     get_childs_count.short_description = 'Child Count'
     
     actions = ['rebuild_tree']
     
     def rebuild_tree(self, request, queryset):
-        # Кастомное действие для админки
         pass
 
 @admin.register(Child)
